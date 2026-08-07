@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGTC — Ready to Wear | Lagos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+    <style>
+
+        /* ── Reset ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg:         #FAFAF8;
+            --bg-warm:    #F4EFE8;
+            --terra:      #C4602A;
+            --terra-dark: #9E4B1E;
+            --forest:     #1E3D2F;
+            --gold:       #C9A84C;
+            --ink:        #1A1A1A;
+            --mid:        #666666;
+            --light:      #E8E4DF;
+            --white:      #FFFFFF;
+
+            --serif: 'Cormorant Garamond', Georgia, serif;
+            --sans:  'DM Sans', system-ui, sans-serif;
+            --nav-h: 64px;
+            --ease:  0.3s ease;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--sans);
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a  { text-decoration: none; color: inherit; }
+        img { display: block; max-width: 100%; }
+        button { cursor: pointer; font-family: var(--sans); border: none; background: none; }
+
+        /* ── Utilities ── */
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 28px; }
+
+        .section-label {
+            font-family: var(--sans);
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--mid);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-family: var(--serif);
+            font-size: clamp(32px, 4vw, 52px);
+            font-weight: 400;
+            line-height: 1.15;
+        }
+
+        /* ── Buttons ── */
+        .btn-dark {
+            display: inline-block;
+            background: var(--ink);
+            color: white;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            padding: 15px 32px;
+            transition: background var(--ease);
+        }
+        .btn-dark:hover { background: var(--terra); }
+
+        .btn-outline {
+            display: inline-block;
+            background: transparent;
+            color: var(--ink);
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            padding: 14px 32px;
+            border: 1px solid var(--ink);
+            transition: all var(--ease);
+        }
+        .btn-outline:hover { background: var(--ink); color: white; }
+
+        .btn-gold {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--ink);
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            padding: 14px 32px;
+            transition: opacity var(--ease);
+        }
+        .btn-gold:hover { opacity: 0.85; }
+
+        .btn-white {
+            display: inline-block;
+            background: white;
+            color: var(--terra);
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            padding: 15px 36px;
+            transition: all var(--ease);
+        }
+        .btn-white:hover { background: var(--ink); color: white; }
+
+        /* ──────────────────────────────
+           NAVIGATION
+        ────────────────────────────── */
+        .nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: var(--nav-h);
+            background: rgba(250,250,248,0.96);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--light);
+            z-index: 200;
+        }
+
+        .nav-inner {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-family: var(--serif);
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+        .nav-links a {
+            font-size: 12.5px;
+            font-weight: 400;
+            letter-spacing: 0.06em;
+            color: var(--ink);
+            transition: color var(--ease);
+        }
+        .nav-links a:hover { color: var(--terra); }
+
+        .nav-actions { display: flex; gap: 20px; align-items: center; }
+
+        .nav-icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            transition: color var(--ease);
+        }
+        .nav-icon-btn:hover { color: var(--terra); }
+
+        .nav-cart { position: relative; }
+        .cart-badge {
+            position: absolute;
+            top: -7px; right: -7px;
+            width: 17px; height: 17px;
+            background: var(--terra);
+            color: white;
+            font-size: 9px;
+            font-weight: 600;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ──────────────────────────────
+           HERO
+        ────────────────────────────── */
+        .hero {
+            margin-top: var(--nav-h);
+            display: grid;
+            grid-template-columns: 55% 45%;
+            min-height: calc(100vh - var(--nav-h));
+            overflow: hidden;
+        }
+
+        .hero-visual {
+            position: relative;
+            overflow: hidden;
+            min-height: 560px;
+        }
+
+        .hero-fabric {
+            width: 100%; height: 100%;
+            background:
+                radial-gradient(ellipse at 25% 35%, rgba(196,96,42,0.85) 0%, transparent 45%),
+                radial-gradient(ellipse at 75% 65%, rgba(30,61,47,0.9) 0%, transparent 45%),
+                radial-gradient(ellipse at 55% 15%, rgba(201,168,76,0.6) 0%, transparent 40%),
+                radial-gradient(ellipse at 10% 80%, rgba(90,45,16,0.7) 0%, transparent 35%),
+                #1A0D05;
+        }
+
+        .hero-overlay-tag {
+            position: absolute;
+            bottom: 32px; left: 32px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255,255,255,0.18);
+            color: white;
+            font-size: 10.5px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            padding: 9px 16px;
+        }
+
+        .hero-content {
+            background: var(--bg-warm);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 72px 60px;
+        }
+
+        .hero-eyebrow {
+            font-size: 10.5px;
+            font-weight: 500;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--terra);
+            margin-bottom: 22px;
+        }
+
+        .hero-headline {
+            font-family: var(--serif);
+            font-size: clamp(46px, 5.5vw, 76px);
+            font-weight: 300;
+            line-height: 1.08;
+            color: var(--ink);
+            margin-bottom: 26px;
+        }
+        .hero-headline em { font-style: italic; color: var(--terra); }
+
+        .hero-sub {
+            font-size: 14.5px;
+            color: var(--mid);
+            line-height: 1.75;
+            max-width: 360px;
+            margin-bottom: 44px;
+        }
+
+        .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+        /* ──────────────────────────────
+           BRAND STRIP
+        ────────────────────────────── */
+        .strip {
+            background: var(--forest);
+            padding: 13px 0;
+        }
+        .strip-inner {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 48px;
+        }
+        .strip-item {
+            color: white;
+            font-size: 10.5px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .strip-gem {
+            width: 4px; height: 4px;
+            background: var(--gold);
+            transform: rotate(45deg);
+            flex-shrink: 0;
+        }
+
+        /* ──────────────────────────────
+           NEW ARRIVALS
+        ────────────────────────────── */
+        .new-arrivals {
+            padding: 88px 0;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 48px;
+        }
+
+        .view-all {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--mid);
+            border-bottom: 1px solid var(--mid);
+            padding-bottom: 2px;
+            transition: color var(--ease), border-color var(--ease);
+        }
+        .view-all:hover { color: var(--terra); border-color: var(--terra); }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px;
+        }
+
+        .product-card { cursor: pointer; }
+
+        .product-thumb {
+            position: relative;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+
+        .thumb-fill {
+            width: 100%; height: 100%;
+            transition: transform 0.65s ease;
+        }
+        .product-card:hover .thumb-fill { transform: scale(1.05); }
+
+        /* Ankara-inspired CSS art per product */
+        .pk1 {
+            background:
+                repeating-conic-gradient(from 0deg at 50% 50%,
+                    #C4602A 0deg 30deg,
+                    #F4C06F 30deg 60deg,
+                    #1E3D2F 60deg 90deg,
+                    #C9A84C 90deg 120deg
+                ) 0 0 / 48px 48px,
+                #C4602A;
+        }
+        .pk2 {
+            background:
+                repeating-linear-gradient(
+                    135deg,
+                    #1E3D2F   0px,
+                    #1E3D2F  18px,
+                    #C9A84C  18px,
+                    #C9A84C  22px,
+                    #2E5C44  22px,
+                    #2E5C44  40px,
+                    #F4C06F  40px,
+                    #F4C06F  44px
+                );
+        }
+        .pk3 {
+            background:
+                radial-gradient(circle at 25% 25%, rgba(232,136,90,0.9) 0%, transparent 38%),
+                radial-gradient(circle at 75% 75%, rgba(244,192,111,0.8) 0%, transparent 38%),
+                radial-gradient(circle at 75% 25%, rgba(30,61,47,0.95) 0%, transparent 38%),
+                radial-gradient(circle at 25% 75%, rgba(196,96,42,0.85) 0%, transparent 38%),
+                #5A2D10;
+        }
+        .pk4 {
+            background:
+                repeating-linear-gradient(0deg, transparent 0, transparent 10px, rgba(255,255,255,0.06) 10px, rgba(255,255,255,0.06) 11px),
+                repeating-linear-gradient(90deg, transparent 0, transparent 10px, rgba(255,255,255,0.06) 10px, rgba(255,255,255,0.06) 11px),
+                linear-gradient(145deg, #3D1C02, #8B3A1E 40%, #C9A84C 70%, #1E3D2F);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px; left: 12px;
+            background: var(--terra);
+            color: white;
+            font-size: 9.5px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+        }
+
+        .product-badge.is-best {
+            background: var(--forest);
+        }
+
+        .quick-add {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: rgba(26,26,26,0.9);
+            color: white;
+            font-size: 10.5px;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 13px;
+            text-align: center;
+            transform: translateY(100%);
+            transition: transform 0.28s ease;
+        }
+        .product-card:hover .quick-add { transform: translateY(0); }
+
+        .product-name {
+            font-family: var(--serif);
+            font-size: 17px;
+            font-weight: 400;
+            margin-bottom: 6px;
+        }
+
+        .product-foot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price {
+            font-size: 13.5px;
+            font-weight: 500;
+        }
+
+        .color-swatches { display: flex; gap: 5px; }
+        .swatch {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            border: 1px solid rgba(0,0,0,0.12);
+        }
+
+        /* ──────────────────────────────
+           CAMPAIGN BANNER
+        ────────────────────────────── */
+        .campaign {
+            background: var(--bg-warm);
+            padding: 80px 0;
+        }
+
+        .campaign-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 500px;
+            overflow: hidden;
+        }
+
+        .campaign-visual {
+            background:
+                radial-gradient(ellipse at 15% 85%, rgba(196,96,42,0.9) 0%, transparent 45%),
+                radial-gradient(ellipse at 85% 15%, rgba(201,168,76,0.7) 0%, transparent 40%),
+                radial-gradient(ellipse at 55% 55%, rgba(30,61,47,0.85) 0%, transparent 50%),
+                #160800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .campaign-visual-word {
+            font-family: var(--serif);
+            font-size: 52px;
+            font-weight: 300;
+            font-style: italic;
+            color: rgba(255,255,255,0.15);
+            text-align: center;
+            line-height: 1.2;
+            user-select: none;
+        }
+
+        .campaign-copy {
+            background: var(--forest);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 72px 60px;
+        }
+
+        .campaign-eyebrow {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 22px;
+        }
+
+        .campaign-title {
+            font-family: var(--serif);
+            font-size: clamp(34px, 3.8vw, 56px);
+            font-weight: 300;
+            line-height: 1.12;
+            margin-bottom: 20px;
+        }
+        .campaign-title em { font-style: italic; color: var(--gold); }
+
+        .campaign-desc {
+            font-size: 14px;
+            line-height: 1.85;
+            color: rgba(255,255,255,0.65);
+            max-width: 380px;
+            margin-bottom: 40px;
+        }
+
+        /* ──────────────────────────────
+           FEATURED PRODUCT
+        ────────────────────────────── */
+        .featured {
+            padding: 88px 0;
+        }
+
+        .featured-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 88px;
+            align-items: start;
+        }
+
+        .featured-img-col { position: relative; }
+
+        .featured-main {
+            width: 100%;
+            aspect-ratio: 4/5;
+            background:
+                repeating-conic-gradient(
+                    from 45deg at 35% 40%,
+                    #C4602A 0deg 22.5deg,
+                    #F4EFE8 22.5deg 45deg
+                ) 0 0 / 64px 64px,
+                #C4602A;
+        }
+
+        .featured-float {
+            position: absolute;
+            bottom: 28px;
+            left: -24px;
+            background: white;
+            padding: 18px 22px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+            min-width: 140px;
+        }
+        .float-label {
+            font-size: 9.5px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--mid);
+            margin-bottom: 4px;
+        }
+        .float-val {
+            font-family: var(--serif);
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--terra);
+        }
+
+        .featured-detail { padding-top: 12px; }
+
+        .featured-brand-tag {
+            font-size: 10.5px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--mid);
+            margin-bottom: 14px;
+        }
+
+        .featured-name {
+            font-family: var(--serif);
+            font-size: clamp(30px, 3.2vw, 44px);
+            font-weight: 400;
+            line-height: 1.18;
+            margin-bottom: 12px;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+        .price-now { font-size: 22px; font-weight: 500; }
+        .price-was {
+            font-size: 15px;
+            color: var(--mid);
+            text-decoration: line-through;
+        }
+
+        .featured-desc {
+            font-size: 14px;
+            color: var(--mid);
+            line-height: 1.85;
+            margin-bottom: 32px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--light);
+        }
+
+        .pick-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11.5px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+        .size-guide-link {
+            font-size: 11px;
+            color: var(--mid);
+            text-decoration: underline;
+            text-transform: none;
+            letter-spacing: 0;
+            font-weight: 400;
+            cursor: pointer;
+        }
+
+        .sizes { display: flex; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
+
+        .sz {
+            width: 46px; height: 46px;
+            border: 1px solid var(--light);
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--ink);
+            background: white;
+            cursor: pointer;
+            transition: all var(--ease);
+            font-family: var(--sans);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .sz:hover { border-color: var(--ink); }
+        .sz.active { background: var(--ink); color: white; border-color: var(--ink); }
+        .sz.out {
+            color: var(--light);
+            cursor: not-allowed;
+            position: relative;
+        }
+        .sz.out::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%,-50%) rotate(-45deg);
+            width: 60%; height: 1px;
+            background: var(--light);
+        }
+
+        .btn-cart {
+            width: 100%;
+            background: var(--ink);
+            color: white;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            padding: 18px;
+            cursor: pointer;
+            transition: background var(--ease);
+            margin-bottom: 10px;
+            font-family: var(--sans);
+            border: none;
+        }
+        .btn-cart:hover { background: var(--terra); }
+
+        .btn-wa {
+            width: 100%;
+            background: #25D366;
+            color: white;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            padding: 18px;
+            cursor: pointer;
+            transition: opacity var(--ease);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            font-family: var(--sans);
+            border: none;
+        }
+        .btn-wa:hover { opacity: 0.88; }
+
+        .accordion { margin-top: 28px; border-top: 1px solid var(--light); }
+        .acc-item { border-bottom: 1px solid var(--light); }
+        .acc-trigger {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            font-size: 12.5px;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            background: none;
+            color: var(--ink);
+            font-family: var(--sans);
+        }
+        .acc-icon { font-size: 20px; color: var(--mid); line-height: 1; }
+        .acc-body {
+            display: none;
+            font-size: 13px;
+            color: var(--mid);
+            line-height: 1.85;
+            padding-bottom: 18px;
+        }
+
+        /* ──────────────────────────────
+           CUSTOM CTA
+        ────────────────────────────── */
+        .custom-cta {
+            background: var(--terra);
+            padding: 88px 0;
+            text-align: center;
+            color: white;
+        }
+        .custom-cta .section-label { color: rgba(255,255,255,0.55); margin-bottom: 18px; }
+
+        .cta-title {
+            font-family: var(--serif);
+            font-size: clamp(34px, 4.5vw, 58px);
+            font-weight: 300;
+            line-height: 1.18;
+            margin-bottom: 18px;
+        }
+        .cta-title em { font-style: italic; }
+
+        .cta-desc {
+            font-size: 14.5px;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.78);
+            max-width: 500px;
+            margin: 0 auto 44px;
+        }
+
+        /* ──────────────────────────────
+           INSTAGRAM STRIP
+        ────────────────────────────── */
+        .insta-wrap {
+            padding: 80px 0;
+            text-align: center;
+        }
+        .insta-handle {
+            font-family: var(--serif);
+            font-size: 22px;
+            font-style: italic;
+            color: var(--terra);
+            display: block;
+            margin-top: 6px;
+            margin-bottom: 36px;
+        }
+        .insta-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 4px;
+        }
+        .ig-tile {
+            aspect-ratio: 1;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .ig-fill {
+            width: 100%; height: 100%;
+            transition: transform 0.55s ease;
+        }
+        .ig-tile:hover .ig-fill { transform: scale(1.07); }
+
+        .ig1 { background: linear-gradient(145deg, #C4602A, #E8885A); }
+        .ig2 { background: linear-gradient(145deg, #1E3D2F, #2E5C44); }
+        .ig3 { background: linear-gradient(145deg, #C9A84C, #E8C96A); }
+        .ig4 { background: linear-gradient(145deg, #5A2D10, #C4602A); }
+        .ig5 { background: linear-gradient(145deg, #1E3D2F, #C9A84C 80%); }
+        .ig6 { background: linear-gradient(145deg, #BF5E2A, #1E3D2F); }
+
+        /* ──────────────────────────────
+           FOOTER
+        ────────────────────────────── */
+        footer {
+            background: var(--ink);
+            color: white;
+            padding: 72px 0 32px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2.2fr 1fr 1fr 1fr;
+            gap: 52px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand {
+            font-family: var(--serif);
+            font-size: 30px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            margin-bottom: 14px;
+        }
+
+        .footer-bio {
+            font-size: 13px;
+            color: rgba(255,255,255,0.45);
+            line-height: 1.75;
+            max-width: 250px;
+            margin-bottom: 26px;
+        }
+
+        .socials { display: flex; gap: 10px; }
+        .social {
+            width: 36px; height: 36px;
+            border: 1px solid rgba(255,255,255,0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 500;
+            color: rgba(255,255,255,0.7);
+            letter-spacing: 0;
+            transition: all var(--ease);
+        }
+        .social:hover { background: var(--terra); border-color: var(--terra); color: white; }
+
+        .footer-col-head {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.35);
+            margin-bottom: 20px;
+        }
+
+        .footer-col-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+        .footer-col-links a {
+            font-size: 13px;
+            color: rgba(255,255,255,0.65);
+            transition: color var(--ease);
+        }
+        .footer-col-links a:hover { color: var(--gold); }
+
+        .footer-base {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .footer-copy { font-size: 12px; color: rgba(255,255,255,0.28); }
+        .footer-legal { display: flex; gap: 22px; }
+        .footer-legal a {
+            font-size: 12px;
+            color: rgba(255,255,255,0.28);
+            transition: color var(--ease);
+        }
+        .footer-legal a:hover { color: rgba(255,255,255,0.65); }
+
+        /* ──────────────────────────────
+           RESPONSIVE
+        ────────────────────────────── */
+        @media (max-width: 1024px) {
+            .products-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+            .hero-visual { min-height: 320px; }
+            .hero-content { padding: 52px 24px; }
+
+            .campaign-inner,
+            .featured-inner {
+                grid-template-columns: 1fr;
+            }
+            .campaign-visual { min-height: 260px; }
+            .campaign-copy { padding: 52px 28px; }
+            .featured-float { left: 12px; }
+
+            .insta-grid { grid-template-columns: repeat(3, 1fr); }
+            .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid { gap: 14px; }
+            .strip-inner { gap: 24px; }
+            .hero-btns { flex-direction: column; }
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav class="nav">
+    <div class="container nav-inner">
+
+        <a href="#" class="nav-logo">SGTC</a>
+
+        <ul class="nav-links">
+            <li><a href="#arrivals">Shop</a></li>
+            <li><a href="#">Collections</a></li>
+            <li><a href="#custom">Custom Order</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <button class="nav-icon-btn" aria-label="Search">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.35-4.35"/>
+                </svg>
+            </button>
+            <button class="nav-icon-btn nav-cart" aria-label="Shopping bag">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <path d="M16 10a4 4 0 0 1-8 0"/>
+                </svg>
+                <span class="cart-badge">0</span>
+            </button>
+        </div>
+
+    </div>
+</nav>
+
+
+<!-- ── HERO ── -->
+<section class="hero">
+
+    <div class="hero-visual">
+        <div class="hero-fabric"></div>
+        <span class="hero-overlay-tag">New Arrivals — SS 2026</span>
+    </div>
+
+    <div class="hero-content">
+        <p class="hero-eyebrow">Made in Lagos &nbsp;·&nbsp; Est. 2016</p>
+        <h1 class="hero-headline">
+            Bold.<br>
+            African.<br>
+            <em>Unapologetically</em><br>
+            You.
+        </h1>
+        <p class="hero-sub">
+            Ready-to-wear and custom Ankara pieces designed for every body. Crafted in Lagos, made to be worn everywhere.
+        </p>
+        <div class="hero-btns">
+            <a href="#arrivals" class="btn-dark">Shop New Arrivals</a>
+            <a href="#custom" class="btn-outline">Custom Order</a>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- ── BRAND STRIP ── -->
+<div class="strip">
+    <div class="container strip-inner">
+        <span class="strip-item"><span class="strip-gem"></span>Free delivery in Lagos</span>
+        <span class="strip-item"><span class="strip-gem"></span>Every Body, Every Size</span>
+        <span class="strip-item"><span class="strip-gem"></span>Custom Orders Welcome</span>
+        <span class="strip-item"><span class="strip-gem"></span>Worldwide Shipping</span>
+    </div>
+</div>
+
+
+<!-- ── NEW ARRIVALS ── -->
+<section class="new-arrivals" id="arrivals">
+    <div class="container">
+
+        <div class="section-head">
+            <div>
+                <span class="section-label">Just Landed</span>
+                <h2 class="section-title">New Arrivals</h2>
+            </div>
+            <a href="#" class="view-all">View All</a>
+        </div>
+
+        <div class="products-grid">
+
+            <div class="product-card">
+                <div class="product-thumb">
+                    <div class="thumb-fill pk1"></div>
+                    <span class="product-badge">New</span>
+                    <div class="quick-add">Quick Add +</div>
+                </div>
+                <h3 class="product-name">Adire Wrap Midi Dress</h3>
+                <div class="product-foot">
+                    <span class="product-price">₦45,000</span>
+                    <div class="color-swatches">
+                        <span class="swatch" style="background:#BF5E2A"></span>
+                        <span class="swatch" style="background:#1E3D2F"></span>
+                        <span class="swatch" style="background:#C9A84C"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-thumb">
+                    <div class="thumb-fill pk2"></div>
+                    <div class="quick-add">Quick Add +</div>
+                </div>
+                <h3 class="product-name">Aso-Oke Co-ord Set</h3>
+                <div class="product-foot">
+                    <span class="product-price">₦62,000</span>
+                    <div class="color-swatches">
+                        <span class="swatch" style="background:#1E3D2F"></span>
+                        <span class="swatch" style="background:#C9A84C"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-thumb">
+                    <div class="thumb-fill pk3"></div>
+                    <span class="product-badge is-best">Bestseller</span>
+                    <div class="quick-add">Quick Add +</div>
+                </div>
+                <h3 class="product-name">Lagos Print Blazer</h3>
+                <div class="product-foot">
+                    <span class="product-price">₦38,000</span>
+                    <div class="color-swatches">
+                        <span class="swatch" style="background:#5A2D10"></span>
+                        <span class="swatch" style="background:#BF5E2A"></span>
+                        <span class="swatch" style="background:#F4C06F"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-thumb">
+                    <div class="thumb-fill pk4"></div>
+                    <div class="quick-add">Quick Add +</div>
+                </div>
+                <h3 class="product-name">Ankara Maxi Skirt</h3>
+                <div class="product-foot">
+                    <span class="product-price">₦28,500</span>
+                    <div class="color-swatches">
+                        <span class="swatch" style="background:#3D1C02"></span>
+                        <span class="swatch" style="background:#8B3A1E"></span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ── CAMPAIGN BANNER ── -->
+<section class="campaign">
+    <div class="container">
+        <div class="campaign-inner">
+
+            <div class="campaign-visual">
+                <span class="campaign-visual-word">The Eko<br>Collection</span>
+            </div>
+
+            <div class="campaign-copy">
+                <p class="campaign-eyebrow">SS 2026 · Campaign</p>
+                <h2 class="campaign-title">The Eko<br><em>Collection</em></h2>
+                <p class="campaign-desc">
+                    A love letter to Lagos. Fifteen pieces crafted from hand-selected Ankara and Adire fabrics — each one telling a different story from the city that made us.
+                </p>
+                <a href="#" class="btn-gold">Explore the Collection</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ── FEATURED PRODUCT ── -->
+<section class="featured">
+    <div class="container">
+
+        <div class="section-head" style="margin-bottom: 56px;">
+            <div>
+                <span class="section-label">Editor's Pick</span>
+                <h2 class="section-title">This Week's Feature</h2>
+            </div>
+        </div>
+
+        <div class="featured-inner">
+
+            <div class="featured-img-col">
+                <div class="featured-main"></div>
+                <div class="featured-float">
+                    <div class="float-label">Ships in</div>
+                    <div class="float-val">2–3 days</div>
+                </div>
+            </div>
+
+            <div class="featured-detail">
+                <p class="featured-brand-tag">SGTC Clothing &nbsp;—&nbsp; Ready to Wear</p>
+                <h2 class="featured-name">Ọba Statement<br>Maxi Dress</h2>
+                <div class="price-row">
+                    <span class="price-now">₦55,000</span>
+                    <span class="price-was">₦68,000</span>
+                </div>
+                <p class="featured-desc">
+                    Bold terracotta Ankara print, midi-length silhouette with a gathered waist detail. Structured enough for work, vibrant enough for Saturday. Available in sizes XS–4XL — because SGTC is for every body.
+                </p>
+
+                <div class="pick-label">
+                    <span>Select Size</span>
+                    <span class="size-guide-link">Size Guide →</span>
+                </div>
+                <div class="sizes">
+                    <button class="sz">XS</button>
+                    <button class="sz active">S</button>
+                    <button class="sz">M</button>
+                    <button class="sz">L</button>
+                    <button class="sz">XL</button>
+                    <button class="sz">2XL</button>
+                    <button class="sz out">3XL</button>
+                </div>
+
+                <button class="btn-cart">Add to Cart</button>
+                <button class="btn-wa">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+                    </svg>
+                    Order via WhatsApp
+                </button>
+
+                <div class="accordion">
+                    <div class="acc-item">
+                        <button class="acc-trigger">
+                            Material &amp; Care
+                            <span class="acc-icon">+</span>
+                        </button>
+                        <div class="acc-body">
+                            100% premium cotton Ankara fabric. Hand wash cold or dry clean. Iron on reverse side only. Do not bleach.
+                        </div>
+                    </div>
+                    <div class="acc-item">
+                        <button class="acc-trigger">
+                            Delivery &amp; Returns
+                            <span class="acc-icon">+</span>
+                        </button>
+                        <div class="acc-body">
+                            Lagos delivery: 2–3 business days. Nationwide: 3–5 days. International: 7–14 days. Returns accepted within 7 days of delivery (unworn, original tags attached).
+                        </div>
+                    </div>
+                    <div class="acc-item">
+                        <button class="acc-trigger">
+                            Custom Sizing
+                            <span class="acc-icon">+</span>
+                        </button>
+                        <div class="acc-body">
+                            Need a custom fit? We take individual measurements at no extra charge. WhatsApp us your details and we'll make it work.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ── CUSTOM ORDER CTA ── -->
+<section class="custom-cta" id="custom">
+    <div class="container">
+        <span class="section-label">Bespoke · Made Just for You</span>
+        <h2 class="cta-title">
+            Want Something<br><em>Designed Around You?</em>
+        </h2>
+        <p class="cta-desc">
+            Choose your fabric, share your measurements, describe your vision — we build it. Custom orders take 5–10 business days and we send progress photos at every stage.
+        </p>
+        <a href="https://wa.me/2348024687032" class="btn-white">Start Your Custom Order</a>
+    </div>
+</section>
+
+
+<!-- ── INSTAGRAM STRIP ── -->
+<section class="insta-wrap">
+    <div class="container">
+        <span class="section-label">Follow Our Story</span>
+        <a href="https://instagram.com/sgtcclothing" class="insta-handle" target="_blank" rel="noopener">@sgtcclothing</a>
+        <div class="insta-grid">
+            <div class="ig-tile"><div class="ig-fill ig1"></div></div>
+            <div class="ig-tile"><div class="ig-fill ig2"></div></div>
+            <div class="ig-tile"><div class="ig-fill ig3"></div></div>
+            <div class="ig-tile"><div class="ig-fill ig4"></div></div>
+            <div class="ig-tile"><div class="ig-fill ig5"></div></div>
+            <div class="ig-tile"><div class="ig-fill ig6"></div></div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ── FOOTER ── -->
+<footer>
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+                <div class="footer-brand">SGTC</div>
+                <p class="footer-bio">Bold. African. Unapologetically you. Ready-to-wear and custom Ankara pieces made in Lagos for every body.</p>
+                <div class="socials">
+                    <a href="https://instagram.com/sgtcclothing" class="social" target="_blank" rel="noopener">IG</a>
+                    <a href="https://facebook.com/sgtcclothing" class="social" target="_blank" rel="noopener">FB</a>
+                    <a href="#" class="social">TK</a>
+                    <a href="https://wa.me/2348024687032" class="social" target="_blank" rel="noopener">WA</a>
+                </div>
+            </div>
+
+            <div>
+                <p class="footer-col-head">Shop</p>
+                <ul class="footer-col-links">
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Collections</a></li>
+                    <li><a href="#">Dresses</a></li>
+                    <li><a href="#">Co-ords &amp; Sets</a></li>
+                    <li><a href="#">Accessories</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <p class="footer-col-head">Help</p>
+                <ul class="footer-col-links">
+                    <li><a href="#">Size Guide</a></li>
+                    <li><a href="#">Delivery Info</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Track My Order</a></li>
+                    <li><a href="#">Custom Orders</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <p class="footer-col-head">Company</p>
+                <ul class="footer-col-links">
+                    <li><a href="#">About SGTC</a></li>
+                    <li><a href="#">Brand Story</a></li>
+                    <li><a href="#">Wholesale</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-base">
+            <span class="footer-copy">© 2026 SGTC Clothing. All rights reserved. Made in Lagos.</span>
+            <div class="footer-legal">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+
+    </div>
+</footer>
+
+
+<script>
+    // Accordion
+    document.querySelectorAll('.acc-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const body = btn.nextElementSibling;
+            const icon = btn.querySelector('.acc-icon');
+            const open = body.style.display === 'block';
+            body.style.display = open ? 'none' : 'block';
+            icon.textContent = open ? '+' : '−';
+        });
+    });
+
+    // Size picker
+    document.querySelectorAll('.sz:not(.out)').forEach(btn => {
+        btn.addEventListener('click', () => {
+            btn.closest('.sizes').querySelectorAll('.sz').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        });
+    });
+</script>
+
+</body>
+</html>
